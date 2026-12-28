@@ -1,0 +1,21 @@
+{
+  "skill_name": "huh",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "huh? I don't get this PR at all, can you show me what it changes and why. evals/files/retry.diff",
+      "expected_output": "A short English MP4 that shows the old and the new retry behavior and why it changed.",
+      "files": ["evals/files/retry.diff"]
+    },
+    {
+      "id": 2,
+      "prompt": "ETagと304って結局なにが速くなるの？よく分からないから動画で見せて",
+      "expected_output": "A short Japanese MP4 that shows the first request, the revalidation and what is not sent again."
+    },
+    {
+      "id": 3,
+      "prompt": "Make an explainer about idempotency keys for backend engineers who already know HTTP well but have never built payments.",
+      "expected_output": "A short English MP4 that does not re-explain HTTP and shows one retried payment with and without a key."
+    }
+  ]
+}

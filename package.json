@@ -1,0 +1,29 @@
+{
+  "name": "huh",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An Agent Skill that turns a pull request, diff, mechanism, or concept into a short narrated MP4 with hand-drawn animated diagrams.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitsuyaazuma/huh.git"
+  },
+  "funding": "https://github.com/sponsors/kitsuyaazuma",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && oxlint && oxfmt --check . && uv run ruff check && uv run ruff format --check && uv run ty check",
+    "fix": "oxlint --fix && oxfmt . && uv run ruff check --fix && uv run ruff format",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@kitsuyaazuma/excaliclip": "^0.1.1",
+    "@types/node": "26.6.12",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

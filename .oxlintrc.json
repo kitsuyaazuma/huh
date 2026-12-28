@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "overrides": [
+    {
+      "files": ["skills/huh/scripts/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^([^n.]|n[^o]|no[^d]|nod[^e]|node[^:]|\\.[^./])",
+                "message": "skills/huh/scripts/ must use Node.js built-ins or relative imports only (no npm dependencies)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Propose a learning tip
+description: Suggest an addition or change to skills/huh/references/how-to-explain.md
+title: "[tip] "
+labels:
+  - how-to-explain
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every tip in `references/how-to-explain.md` must meet all four criteria below.
+  - type: input
+    id: summary
+    attributes:
+      label: 1. What to do (one sentence)
+      placeholder: e.g. Label a part with two or three words.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: 2. When it helps and when it backfires
+      description: Both sides are required.
+      placeholder: |
+        Helps when: ...
+        Backfires when: ...
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 3. Source (DOI)
+      description: >-
+        Include the DOI and note whether you read the full text (F), abstract (A),
+        or took the number from a later review (S).
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: 4. Side-by-side video comparison
+      description: >-
+        Describe the blind comparison on the same topic where a human chose the video
+        with this tip over the one without it (including whether they could state the
+        takeaway afterwards).
+    validations:
+      required: true

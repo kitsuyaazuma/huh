@@ -1,0 +1,22 @@
+Retry charges with backoff and an idempotency key
+
+Last week a slow response made us charge some orders twice, and our retries
+kept the payment API busy while it was recovering.
+
+--- a/src/charge.ts
++++ b/src/charge.ts
+@@ -1,9 +1,11 @@
+ export async function charge(order: Order): Promise<Receipt> {
++  const headers = { "Idempotency-Key": order.id };
+   for (let attempt = 0; attempt < 5; attempt++) {
+     try {
+-      return await api.post("/charges", { orderId: order.id, amount: order.amount });
+-    } catch {
+-      await sleep(100);
++      return await api.post("/charges", { orderId: order.id, amount: order.amount }, { headers });
++    } catch (error) {
++      if (!isRetryable(error)) throw error;
++      await sleep(100 * 2 ** attempt * (0.5 + Math.random() / 2));
+     }
+   }
+   throw new Error("charge failed");
