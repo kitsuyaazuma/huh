@@ -27,6 +27,7 @@ Read [references/how-to-explain.md](references/how-to-explain.md) when you are n
 
 - One narrator. In either language, use two speakers if the user asks for a dialogue: one asks what `viewer` would wonder or get wrong, and the other answers. Japanese: ずんだもん asks, 四国めたん answers. English: `US_Emma` asks, `UK_George` answers.
 - Japanese: VOICEVOX, ずんだもん, small subtitles. English: Ming, `US_Emma`, no subtitles, no characters.
+- When ずんだもん or 四国めたん speaks, suggest their talking faces, [zundamon-metan.ts](https://gist.github.com/kitsuyaazuma/cace9c206c745790e589e8ffe7d08ea5), before you write `video.ts`. Tell the user that they are unofficial fan work under the [character guideline](https://zunko.jp/guideline.html), and that a company may need a paid license. If the user agrees, run `curl -fsSL -o <dir>/zundamon-metan.ts https://gist.githubusercontent.com/kitsuyaazuma/cace9c206c745790e589e8ffe7d08ea5/raw/zundamon-metan.ts` and follow the comment at the top of the file. If not, make the video without faces.
 - If the language or subtitle preference is unclear, ask which language to use and whether to show subtitles.
 - Use another voice only if the user asks: set `voice` in `script.ts`. Ming can also speak Japanese, with an accent. VOICEVOX speaks only Japanese. Write the lines to suit the speaker: 「〜なのだ」 is for ずんだもん, not for a Ming voice.
 - No quiz inside the video. If the user asks for one, put one question at the end, keep it on screen, and set `pause` on the line that answers it.

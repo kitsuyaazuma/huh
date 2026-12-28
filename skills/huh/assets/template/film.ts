@@ -83,8 +83,10 @@ function captions(t: number, lastScene: number): Element[] {
 }
 
 /** The scenes one after another. `huh` sets the variables: PART=2/6 is one part of the video,
- * SHEET=0.8 is one second per line, showing the moment 80% into it. */
-export function film(scenes: readonly Scene[]): Video {
+ * SHEET=0.8 is one second per line, showing the moment 80% into it.
+ * `overlay` is drawn over every scene and does not fade between them. `check` leaves it out, because
+ * the parts of a character overlap on purpose. */
+export function film(scenes: readonly Scene[], overlay?: (t: number) => Element[]): Video {
   const starts = scenes.map(({ from }, i) => {
     const start = at(from);
     return i ? start - 0.45 : 0;
@@ -125,7 +127,11 @@ export function film(scenes: readonly Scene[]): Video {
     });
     return {
       camera: { x: 0, y: 0, width: 1920, height: 1080 },
-      elements: [...picture, ...captions(t, starts.at(-1)!)],
+      elements: [
+        ...picture,
+        ...(overlay && !process.env.HUH_CHECK ? overlay(t) : []),
+        ...captions(t, starts.at(-1)!),
+      ],
     };
   };
 

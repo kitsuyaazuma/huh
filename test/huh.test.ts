@@ -241,6 +241,18 @@ test("M0 end-to-end: new -> silent voice -> check -> sheet -> render, plus check
     assert.ok(existsSync(join(dir, "out", "sheet-40-1.png")));
     assert.ok(existsSync(join(dir, "out", "sheet-80-1.png")));
 
+    // An overlay is drawn, but check ignores what it covers
+    const plainSheet = readFileSync(join(dir, "out", "sheet-80-1.png"));
+    const plainVideo = readFileSync(join(dir, "video.ts"), "utf8");
+    writeFileSync(
+      join(dir, "video.ts"),
+      plainVideo.replace(/\]\);\s*$/, '], () => [note("OVERLAY", 200, 420)]);\n'),
+    );
+    assert.equal(runHuh(["check", dir]).status, 0);
+    assert.equal(runHuh(["sheet", dir]).status, 0);
+    assert.notDeepEqual(readFileSync(join(dir, "out", "sheet-80-1.png")), plainSheet);
+    writeFileSync(join(dir, "video.ts"), plainVideo);
+
     const renderRes = runHuh(["render", dir]);
     assert.equal(renderRes.status, 0, renderRes.stderr);
     assert.ok(existsSync(join(dir, "out", "video.mp4")));
